@@ -3,71 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>봄날 꽃집 · 동네 꽃집 10년차</title>
-<meta name="description" content="부름클래스 1회 예시: 클로드에게 명령어 2·3을 보내 받은 한 장짜리 소개 페이지예요.">
-<meta name="robots" content="noindex">
+<title>봄날 꽃집 — 그날에 맞는 꽃을 골라 드려요</title>
+<meta name="description" content="받는 분 이야기를 들려주시면, 그날에 맞는 꽃을 골라 드려요. 생일 꽃다발 · 개업 화분 · 매장 정기 배달.">
 <style>
-  :root{
-    --bg:#fff8f3; --ink:#2b2320; --soft:#7a6a63; --rose:#e2728a; --rose-deep:#c4506b; --leaf:#5c9a6b; --card:#ffffff; --line:#f1e2da;
+  :root {
+    --pink: #f48fb1;
+    --pink-deep: #d9577f;
+    --pink-soft: #fff0f4;
+    --green: #9ccc65;
+    --green-soft: #f1f8e9;
+    --green-deep: #558b2f;
+    --ink: #3b2f33;
+    --ink-soft: #6d5c62;
+    --white: #ffffff;
+    --radius: 20px;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all}
-  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
-  header{padding:56px 0 40px;text-align:center;background:linear-gradient(180deg,#ffe9ee 0%,var(--bg) 100%)}
-  .flower{font-size:64px;line-height:1}
-  h1{margin:14px 0 6px;font-size:clamp(28px,6vw,40px);letter-spacing:-.03em}
-  .who{margin:0;color:var(--soft);font-weight:600}
-  .intro{max-width:520px;margin:18px auto 26px;font-size:17px}
-  .btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--rose-deep);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -12px rgba(196,80,107,.8)}
-  .btn:hover{background:var(--rose)}
-  section{padding:36px 0}
-  h2{font-size:22px;margin:0 0 18px;text-align:center}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
-  .card .ico{font-size:40px}
-  .card h3{margin:8px 0 4px;font-size:18px}
-  .card p{margin:0;color:var(--soft);font-size:15px}
-  .hours{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:520px;margin:0 auto;text-align:center}
-  .hours b{color:var(--leaf)}
-  footer{padding:28px 0 40px;text-align:center;color:var(--soft);font-size:14px}
-  @media (max-width:640px){
-    header{padding:40px 0 28px}
-    .cards{grid-template-columns:1fr}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--white);
+    word-break: keep-all;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 72px 0; }
+  h2 {
+    font-size: 30px;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .section-lead {
+    text-align: center;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    display: block;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-deep);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  /* ── 버튼: 눈에 띄는 건 '꽃 문의하기' 하나 ── */
+  .btn-main {
+    display: inline-block;
+    background: var(--pink-deep);
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 18px 40px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(217, 87, 127, 0.35);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-main:hover, .btn-main:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(217, 87, 127, 0.45);
+  }
+  .btn-main:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+
+  /* ── 머리 ── */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #f6dde5;
+  }
+  header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { font-size: 22px; font-weight: 800; text-decoration: none; }
+  .logo span { color: var(--pink-deep); }
+  nav a {
+    font-size: 16px; text-decoration: none; color: var(--ink-soft);
+    margin-left: 20px;
+  }
+  nav a:hover { color: var(--pink-deep); }
+
+  /* ── 첫 화면 ── */
+  .hero {
+    background:
+      radial-gradient(circle at 15% 20%, #ffe1ea 0, transparent 45%),
+      radial-gradient(circle at 90% 80%, #e3f3cf 0, transparent 45%),
+      var(--pink-soft);
+    padding: 96px 0 104px;
+    text-align: center;
+  }
+  .hero .flowers { font-size: 48px; letter-spacing: 8px; margin-bottom: 18px; }
+  .hero h1 {
+    font-size: 40px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+  .hero h1 em { font-style: normal; color: var(--pink-deep); }
+  .hero p { color: var(--ink-soft); margin-bottom: 36px; font-size: 20px; }
+  .hero .hours-mini { margin-top: 18px; font-size: 16px; color: var(--ink-soft); }
+
+  /* ── 소개 ── */
+  .about-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .about-art {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #ffd6e2, #e6f4d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 120px;
+  }
+  .about-text h2 { text-align: left; }
+  .about-text .eyebrow { text-align: left; }
+  .about-text p + p { margin-top: 14px; }
+  .about-points { list-style: none; margin-top: 22px; }
+  .about-points li { padding-left: 30px; position: relative; margin-bottom: 8px; }
+  .about-points li::before {
+    content: "🌱"; position: absolute; left: 0; top: 0;
+  }
+
+  /* ── 상품 카드 ── */
+  .products { background: var(--green-soft); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(85, 139, 47, 0.10);
+    display: flex; flex-direction: column;
+  }
+  .card-art {
+    height: 170px; display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+  }
+  .card:nth-child(1) .card-art { background: #ffe1ea; }
+  .card:nth-child(2) .card-art { background: #e3f3cf; }
+  .card:nth-child(3) .card-art { background: #fff3d6; }
+  .card-body { padding: 24px 24px 28px; flex: 1; }
+  .card h3 { font-size: 23px; margin-bottom: 8px; }
+  .card p { color: var(--ink-soft); font-size: 18px; }
+  .tag {
+    display: inline-block; margin-top: 14px;
+    font-size: 15px; font-weight: 700;
+    color: var(--green-deep); background: var(--green-soft);
+    padding: 4px 12px; border-radius: 999px;
+  }
+
+  /* ── 후기 ── */
+  .reviews-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review {
+    background: var(--pink-soft);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    position: relative;
+  }
+  .review::before {
+    content: "“"; position: absolute; top: 4px; left: 18px;
+    font-size: 64px; color: var(--pink); line-height: 1;
+  }
+  .review p { margin-top: 26px; }
+  .review .who { margin-top: 16px; font-size: 16px; color: var(--ink-soft); font-weight: 700; }
+  .note-small { text-align: center; margin-top: 22px; font-size: 15px; color: var(--ink-soft); }
+
+  /* ── 자주 묻는 질문 ── */
+  .faq { background: var(--green-soft); }
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  details {
+    background: var(--white);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(85, 139, 47, 0.08);
+  }
+  summary {
+    cursor: pointer; list-style: none;
+    padding: 20px 56px 20px 24px;
+    font-weight: 700; font-size: 20px;
+    position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: 24px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px; color: var(--green-deep); font-weight: 400;
+  }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 24px 22px; color: var(--ink-soft); }
+
+  /* ── 문의 ── */
+  .contact { text-align: center; }
+  .contact-box {
+    max-width: 680px; margin: 0 auto;
+    background: linear-gradient(135deg, #ffe1ea, #eaf6dc);
+    border-radius: 28px;
+    padding: 48px 28px;
+  }
+  .hours {
+    display: inline-block; text-align: left;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px 26px;
+    margin: 8px 0 30px;
+  }
+  .hours dt { font-weight: 800; color: var(--green-deep); font-size: 16px; }
+  .hours dd { margin-bottom: 8px; }
+  .hours dd:last-child { margin-bottom: 0; }
+  .form-pending { margin-top: 14px; font-size: 15px; color: var(--ink-soft); min-height: 1.5em; }
+
+  /* ── 바닥 ── */
+  footer {
+    background: var(--ink);
+    color: #f3e6ea;
+    text-align: center;
+    padding: 40px 0 48px;
+    font-size: 16px;
+  }
+  footer .logo { color: var(--white); display: inline-block; margin-bottom: 10px; }
+  footer .logo span { color: var(--pink); }
+  .disclaimer {
+    display: inline-block; margin-top: 16px;
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    font-weight: 700;
+  }
+
+  /* ── 휴대폰 ── */
+  @media (max-width: 760px) {
+    body { font-size: 18px; }
+    section { padding: 56px 0; }
+    h2 { font-size: 26px; }
+    nav { display: none; }
+    .hero { padding: 64px 0 72px; }
+    .hero h1 { font-size: 30px; }
+    .hero p { font-size: 18px; }
+    .btn-main { display: block; width: 100%; max-width: 380px; margin: 0 auto; padding: 18px 20px; }
+    .about-box { grid-template-columns: 1fr; gap: 26px; }
+    .about-art { aspect-ratio: auto; height: 200px; font-size: 90px; }
+    .cards, .reviews-list { grid-template-columns: 1fr; gap: 18px; }
+    .card-art { height: 130px; font-size: 60px; }
+    summary { font-size: 18px; }
+    .contact-box { padding: 36px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn-main { transition: none; }
   }
 </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
-    <div class="flower" aria-hidden="true">💐</div>
-    <h1>봄날 꽃집</h1>
-    <p class="who">김봄날 · 동네 꽃집 10년차</p>
-    <p class="intro">기념일 꽃다발부터 개업 화분, 매장 정기 배달까지. 받는 분 이야기를 들려주시면 그날에 맞는 꽃을 골라 드려요.</p>
-    <a class="btn" href="#ask">꽃 문의하기</a>
+    <a href="#top" class="logo">🌷 봄날 <span>꽃집</span></a>
+    <nav aria-label="메뉴">
+      <a href="#about">소개</a>
+      <a href="#products">꽃 고르기</a>
+      <a href="#reviews">후기</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#contact">문의</a>
+    </nav>
   </div>
 </header>
 
-<section>
-  <div class="wrap">
-    <h2>이런 걸 만들어요</h2>
-    <div class="cards">
-      <div class="card"><div class="ico" aria-hidden="true">🌷</div><h3>생일 꽃다발</h3><p>받는 분이 좋아하는 색으로 하나뿐인 다발</p></div>
-      <div class="card"><div class="ico" aria-hidden="true">🪴</div><h3>개업 화분</h3><p>오래 키우기 쉬운 식물로 골라 드려요</p></div>
-      <div class="card"><div class="ico" aria-hidden="true">🚚</div><h3>매장 정기 배달</h3><p>매주 같은 요일, 계절 꽃으로 바꿔 드려요</p></div>
-    </div>
-  </div>
-</section>
+<main id="top">
 
-<section id="ask">
-  <div class="wrap">
-    <h2>문의는 이렇게</h2>
-    <div class="hours">
-      <p>화~일 <b>오전 10시 ~ 저녁 8시</b> (월요일 쉬어요)</p>
-      <p>문의 버튼은 다음 주에 카톡 오픈채팅으로 연결할 거예요.</p>
+  <!-- 1. 첫 화면 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="flowers" aria-hidden="true">🌸🌿🌷</div>
+      <h1>받는 분 이야기를 들려주시면,<br><em>그날에 맞는 꽃</em>을 골라 드려요</h1>
+      <p>생일 꽃다발 · 개업 화분 · 매장 정기 배달</p>
+      <a href="#contact" class="btn-main">꽃 문의하기</a>
+      <div class="hours-mini">화~일 오전 10시 ~ 저녁 8시 · 월요일 쉬어요</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>부름클래스에서 만든 첫 페이지 (예시)</footer>
+  <!-- 2. 소개 -->
+  <section id="about">
+    <div class="wrap about-box">
+      <div class="about-art" aria-hidden="true">💐</div>
+      <div class="about-text">
+        <span class="eyebrow">ABOUT</span>
+        <h2>동네 골목의 작은 꽃집,<br>봄날입니다</h2>
+        <p>꽃은 받는 사람을 떠올리며 고를 때 가장 예뻐요. 어떤 분인지, 무슨 날인지, 좋아하는 색이 있는지 편하게 들려주세요.</p>
+        <p>이야기를 듣고 그날에 꼭 맞는 꽃을 함께 골라 드립니다.</p>
+        <ul class="about-points">
+          <li>그날 들어온 싱싱한 꽃으로 만들어요</li>
+          <li>예산에 맞춰 구성을 함께 정해요</li>
+          <li>짧은 손글씨 카드를 함께 넣어 드려요</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 상품 카드 3개 -->
+  <section id="products" class="products">
+    <div class="wrap">
+      <span class="eyebrow">FLOWERS</span>
+      <h2>이런 꽃을 준비해요</h2>
+      <p class="section-lead">가격과 구성은 예산에 맞춰 상담으로 정해요</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-art" aria-hidden="true">💐</div>
+          <div class="card-body">
+            <h3>생일 꽃다발</h3>
+            <p>받는 분의 나이, 취향, 좋아하는 색을 듣고 세상에 하나뿐인 꽃다발을 묶어 드려요.</p>
+            <span class="tag">가족 · 친구 · 연인</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-art" aria-hidden="true">🪴</div>
+          <div class="card-body">
+            <h3>개업 화분</h3>
+            <p>오래 두고 보기 좋은 관엽 식물과 축하 리본으로 새 출발을 함께 응원해요.</p>
+            <span class="tag">가게 · 사무실 개업</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-art" aria-hidden="true">🌼</div>
+          <div class="card-body">
+            <h3>매장 정기 배달</h3>
+            <p>카페 · 식당 · 사무실에 정해진 요일마다 계절 꽃을 바꿔 놓아 드려요.</p>
+            <span class="tag">매주 · 격주 선택</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 후기 -->
+  <section id="reviews">
+    <div class="wrap">
+      <span class="eyebrow">REVIEWS</span>
+      <h2>꽃을 받은 분들의 이야기</h2>
+      <p class="section-lead">동네 이웃분들이 남겨 주신 말이에요</p>
+      <div class="reviews-list">
+        <div class="review">
+          <p>엄마가 보라색을 좋아한다고만 말씀드렸는데, 딱 엄마 같은 꽃다발이 나왔어요. 사진을 몇 장이나 찍으셨대요.</p>
+          <div class="who">— 생일 꽃다발 · 30대 직장인</div>
+        </div>
+        <div class="review">
+          <p>친구 카페 개업 선물로 보냈는데, 손님들이 화분 어디서 샀냐고 자꾸 물어본대요.</p>
+          <div class="who">— 개업 화분 · 근처 회사원</div>
+        </div>
+        <div class="review">
+          <p>매주 화요일마다 꽃이 바뀌니까 단골손님들이 먼저 알아봐 주세요. 가게 분위기가 확 달라졌어요.</p>
+          <div class="who">— 정기 배달 · 동네 식당 사장님</div>
+        </div>
+      </div>
+      <p class="note-small">※ 수업 예시용으로 만든 후기예요.</p>
+    </div>
+  </section>
+
+  <!-- 5. 자주 묻는 질문 -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+      <p class="section-lead">궁금한 질문을 누르면 답이 열려요</p>
+      <div class="faq-list">
+        <details>
+          <summary>꽃다발은 며칠 전에 주문해야 하나요?</summary>
+          <p>하루 전에 말씀해 주시면 넉넉해요. 당일 주문도 꽃이 있으면 만들어 드리니 먼저 문의해 주세요.</p>
+        </details>
+        <details>
+          <summary>예산이 정해져 있는데 맞춰 주실 수 있나요?</summary>
+          <p>네, 예산을 먼저 알려 주시면 그 안에서 가장 예쁜 구성을 골라 드려요.</p>
+        </details>
+        <details>
+          <summary>배달도 되나요?</summary>
+          <p>가까운 동네와 근처 회사는 배달해 드려요. 받는 곳과 시간을 문의할 때 함께 알려 주세요.</p>
+        </details>
+        <details>
+          <summary>정기 배달은 어떻게 시작하나요?</summary>
+          <p>문의 남겨 주시면 매장 분위기와 원하는 요일을 여쭤보고, 매주 또는 격주로 계절 꽃을 바꿔 드려요.</p>
+        </details>
+        <details>
+          <summary>쉬는 날이 언제예요?</summary>
+          <p>월요일은 쉬어요. 화요일부터 일요일까지 오전 10시 ~ 저녁 8시에 문을 열어요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 문의 -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <span class="eyebrow">CONTACT</span>
+        <h2>어떤 분께 보낼 꽃인가요?</h2>
+        <p class="section-lead" style="margin-bottom:16px">받는 분 이야기를 남겨 주시면 연락드릴게요</p>
+        <dl class="hours">
+          <dt>여는 시간</dt>
+          <dd>화~일 · 오전 10시 ~ 저녁 8시</dd>
+          <dt>쉬는 날</dt>
+          <dd>매주 월요일</dd>
+        </dl>
+        <div>
+          <a href="#" class="btn-main" id="inquiry-btn">꽃 문의하기</a>
+        </div>
+        <p class="form-pending" id="form-pending" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 7. 바닥 -->
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo">🌷 봄날 <span>꽃집</span></a>
+    <div>화~일 오전 10시 ~ 저녁 8시 · 월요일 휴무</div>
+    <div class="disclaimer">부름아카데미 수업 예시 · 실제 가게가 아니에요</div>
+  </div>
+</footer>
+
+<script>
+  // 구글 폼을 만들면 아래 따옴표 안에 주소를 넣으세요. 예: "https://forms.gle/xxxx"
+  var FORM_URL = "";
+
+  var btn = document.getElementById("inquiry-btn");
+  if (FORM_URL) {
+    btn.href = FORM_URL;
+    btn.target = "_blank";
+    btn.rel = "noopener";
+  } else {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("form-pending").textContent =
+        "문의 양식을 준비하고 있어요. 곧 열릴 예정이에요!";
+    });
+  }
+</script>
+
 </body>
 </html>
